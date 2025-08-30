@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد روزا الجيزانية 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(45deg, #ff6b9d, #ffa726, #42a5f5, #ab47bc);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .title {
+            font-family: 'Amiri', serif;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin: 30px 0;
+            animation: titleBounce 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleBounce {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* البالونات */
+        .balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 50px;
+            background: #333;
+        }
+
+        .balloon:nth-child(1) { background: #ff6b9d; left: 10%; animation-delay: 0s; }
+        .balloon:nth-child(2) { background: #ffa726; left: 20%; animation-delay: -1s; }
+        .balloon:nth-child(3) { background: #42a5f5; left: 80%; animation-delay: -2s; }
+        .balloon:nth-child(4) { background: #ab47bc; left: 90%; animation-delay: -3s; }
+        .balloon:nth-child(5) { background: #66bb6a; left: 70%; animation-delay: -4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(-5deg); }
+            50% { transform: translateY(-100px) rotate(5deg); }
+        }
+
+        /* الشموع */
+        .candles-section {
+            margin: 60px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .candles-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .candle {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            user-select: none;
+        }
+
+        .candle:hover {
+            transform: scale(1.1);
+        }
+
+        .candle.dragging {
+            z-index: 1000;
+            transform: scale(1.2);
+            filter: brightness(1.3);
+        }
+
+        .candle-body {
+            width: 30px;
+            height: 120px;
+            background: linear-gradient(45deg, #ff6b9d, #ffa726);
+            border-radius: 5px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .wick {
+            width: 4px;
+            height: 15px;
+            background: #333;
+            border-radius: 2px;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flame {
+            width: 20px;
+            height: 25px;
+            background: radial-gradient(circle, #ff4444 20%, #ffaa00 70%, #ff6600 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1s ease-in-out infinite alternate;
+            opacity: 0;
+            box-shadow: 0 0 20px #ff6600;
+        }
+
+        .flame.lit {
+            opacity: 1;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) rotate(-2deg) scale(1); }
+            100% { transform: translateX(-50%) rotate(2deg) scale(1.1); }
+        }
+
+        .candle-instructions {
+            font-size: 1.3rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin: 20px 0;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+            100% { text-shadow: 2px 2px 20px rgba(255,255,255,0.8); }
+        }
+
+        /* رسالة المفاجأة */
+        .secret-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: scale(0);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .secret-message.show {
+            animation: messageAppear 1s ease-out forwards;
+        }
+
+        @keyframes messageAppear {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .secret-message h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .secret-message p {
+            font-size: 1.4rem;
+            color: #fff;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .close-btn:hover {
+            background: #ff4081;
+            transform: scale(1.1);
+        }
+
+        /* الألعاب النارية */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkExplode 2s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(30);
+                opacity: 0;
+            }
+        }
+
+        /* أزرار التحكم */
+        .controls {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            z-index: 2;
+            position: relative;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b9d, #ffa726);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* الكونفيتي */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            pointer-events: none;
+            z-index: 998;
+        }
+
+        .confetti-piece {
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            position: absolute;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        .confetti-piece:nth-child(2n) { background: #ffa726; }
+        .confetti-piece:nth-child(3n) { background: #42a5f5; }
+        .confetti-piece:nth-child(4n) { background: #ab47bc; }
+        .confetti-piece:nth-child(5n) { background: #66bb6a; }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* الكيكة */
+        .cake {
+            margin: 50px auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cake-base {
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(45deg, #8e24aa, #d81b60);
+            border-radius: 10px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cake-layer {
+            width: 180px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b9d, #ffa726);
+            border-radius: 8px;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cake-decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            top: 50%;
+            animation: decorationSpin 4s linear infinite;
+        }
+
+        .cake-decoration:nth-child(1) { left: 20px; animation-delay: 0s; }
+        .cake-decoration:nth-child(2) { right: 20px; animation-delay: -1s; }
+        .cake-decoration:nth-child(3) { left: 50%; transform: translateX(-50%); animation-delay: -2s; }
+
+        @keyframes decorationSpin {
+            0% { transform: rotate(0deg) scale(1); background: #fff; }
+            25% { transform: rotate(90deg) scale(1.2); background: #ff6b9d; }
+            50% { transform: rotate(180deg) scale(1); background: #ffa726; }
+            75% { transform: rotate(270deg) scale(1.2); background: #42a5f5; }
+            100% { transform: rotate(360deg) scale(1); background: #fff; }
+        }
+
+        /* رسائل الشموع الفردية */
+        .candle-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            max-width: 500px;
+            border: 3px solid #fff;
+            opacity: 0;
+        }
+
+        .candle-message.show {
+            animation: candleMessageAppear 1s ease-out forwards;
+        }
+
+        @keyframes candleMessageAppear {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(180deg); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .candle-message h3 {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .candle-message p {
+            font-size: 1.3rem;
+            color: #fff;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .burn-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 30%, rgba(255,100,50,0.8) 70%);
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .burn-effect.active {
+            opacity: 1;
+            animation: burnAnimation 2s ease-out forwards;
+        }
+
+        @keyframes burnAnimation {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        /* الرسائل المحفزة */
+        .motivational-text {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            opacity: 0;
+            z-index: 3;
+        }
+
+        .motivational-text.show {
+            animation: textAppear 3s ease-out forwards;
+        }
+
+        @keyframes textAppear {
+            0% { opacity: 0; transform: translateX(-50%) translateY(50px); }
+            20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-50px); }
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: 2rem;
+            color: #fff;
+            animation: musicFloat 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes musicFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-50px) rotate(180deg); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .subtitle { font-size: 1.3rem; }
+            .candles-container { gap: 15px; }
+            .controls { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <div class="container">
+        <h1 class="title">🎉 عيد ميلاد سعيد روزا الجيزانية 🎂</h1>
+        <p class="subtitle">كل عام وأنتِ بخير يا أجمل بنات جيزان ❤️</p>
+
+        <div class="cake">
+            <div class="cake-base">
+                <div class="cake-layer">
+                    <div class="cake-decoration"></div>
+                    <div class="cake-decoration"></div>
+                    <div class="cake-decoration"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="candles-section">
+            <p class="candle-instructions">اضغطي على الشموع عشان تولعيها! 🕯️</p>
+            
+            <div class="candles-container">
+                <div class="candle" draggable="true" onclick="lightCandle(this)" ondragstart="startDrag(event)" ondrag="drag(event)" ondragend="endDrag(event)">
+                    <div class="candle-body">
+                        <div class="wick"></div>
+                        <div class="flame"></div>
+                        <div class="burn-effect"></div>
+                    </div>
+                </div>
+                <div class="candle" draggable="true" onclick="lightCandle(this)" ondragstart="startDrag(event)" ondrag="drag(event)" ondragend="endDrag(event)">
+                    <div class="candle-body">
+                        <div class="wick"></div>
+                        <div class="flame"></div>
+                        <div class="burn-effect"></div>
+                    </div>
+                </div>
+                <div class="candle" draggable="true" onclick="lightCandle(this)" ondragstart="startDrag(event)" ondrag="drag(event)" ondragend="endDrag(event)">
+                    <div class="candle-body">
+                        <div class="wick"></div>
+                        <div class="flame"></div>
+                        <div class="burn-effect"></div>
+                    </div>
+                </div>
+                <div class="candle" draggable="true" onclick="lightCandle(this)" ondragstart="startDrag(event)" ondrag="drag(event)" ondragend="endDrag(event)">
+                    <div class="candle-body">
+                        <div class="wick"></div>
+                        <div class="flame"></div>
+                        <div class="burn-effect"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ورقة الرسالة -->
+        <div class="message-paper" id="messagePaper" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    </div>
+
+    <!-- رسائل الشموع الفردية -->
+    <div class="candle-message" id="candleMessage">
+        <h3 id="candleTitle">🕯️ رسالة الشمعة</h3>
+        <p id="candleText">رسالة خاصة...</p>
+        <button class="close-btn" onclick="closeCandleMessage()">شكراً! 💕</button>
+    </div>
+
+    <!-- الكونفيتي -->
+    <div class="confetti" id="confetti"></div>
+
+    <!-- النوتات الموسيقية -->
+    <div class="music-note" style="top: 20%; left: 15%;">🎵</div>
+    <div class="music-note" style="top: 30%; right: 15%; animation-delay: -1s;">🎶</div>
+    <div class="music-note" style="top: 60%; left: 10%; animation-delay: -2s;">🎼</div>
+
+    <div class="fireworks-container" id="fireworksContainer"></div>
+
+    <script>
+        let candlesLit = 0;
+        const totalCandles = 4;
+        let fireworksActive = false;
+        
+        const motivationalMessages = [
+            "روزا نجمة جيزان المضيئة! ⭐",
+            "يا أحلى بنت في المملكة كلها! 👑",
+            "الله يحفظك يا قلب أهلك! 💝",
+            "كل سنة وأنتِ بألف خير يا غالية! 🌸",
+            "جيزان تفتخر بك يا روزا! 🏰"
+        ];
+
+        function lightCandle(candle) {
+            const flame = candle.querySelector('.flame');
+            const burnEffect = candle.querySelector('.burn-effect');
+            
+            if (!flame.classList.contains('lit')) {
+                flame.classList.add('lit');
+                burnEffect.classList.add('active');
+                candlesLit++;
+                
+                // إضافة شرارات حول الشمعة
+                createSparkles(candle);
+                
+                // إذا أولعت كل الشموع
+                if (candlesLit === totalCandles) {
+                    setTimeout(() => {
+                        showMotivationalMessage("🎉 ماشاء الله! أولعتِ كل الشموع! الحين جربي تحرقي الرسالة! 🔥");
+                    }, 500);
+                }
+            }
+        }
+
+        function createSparkles(element) {
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                element.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 3000);
+            }
+        }
+
+        function burnMessage() {
+            if (candlesLit === 0) {
+                showMotivationalMessage("أولعي الشموع الأول عشان تقدري تحرقي الرسالة! 🕯️");
+                return;
+            }
+            
+            // تأثير حرق
+            document.body.style.filter = 'hue-rotate(30deg) brightness(1.2)';
+            
+            // إخفاء كل شي تدريجياً
+            const elementsToHide = ['.title', '.subtitle', '.cake', '.candles-section', '.balloons'];
+            elementsToHide.forEach((selector, index) => {
+                setTimeout(() => {
+                    const elements = document.querySelectorAll(selector);
+                    elements.forEach(el => {
+                        el.style.transition = 'opacity 1s ease-out';
+                        el.style.opacity = '0';
+                    });
+                }, index * 200);
+            });
+            
+            setTimeout(() => {
+                // إخفاء كل المحتوى
+                document.querySelector('.container').style.display = 'none';
+                document.querySelector('.balloons').style.display = 'none';
+                
+                // إظهار الرسالة
+                document.getElementById('secretMessage').classList.add('show');
+                launchFireworks();
+                document.body.style.filter = 'none';
+                document.body.style.background = 'linear-gradient(45deg, #667eea 0%, #764ba2 100%)';
+            }, 1500);
+        }
+
+        function closeMessage() {
+            document.getElementById('secretMessage').classList.remove('show');
+        }
+
+        function launchFireworks() {
+            if (fireworksActive) return;
+            fireworksActive = true;
+            
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#ff6b9d', '#ffa726', '#42a5f5', '#ab47bc', '#66bb6a', '#ef5350'];
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.boxShadow = `0 0 20px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                    
+                    container.appendChild(firework);
+                    
+                    setTimeout(() => firework.remove(), 2000);
+                }, i * 200);
+            }
+            
+            setTimeout(() => {
+                fireworksActive = false;
+            }, 4000);
+        }
+
+        function dropConfetti() {
+            const confettiContainer = document.getElementById('confetti');
+            
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 3 + 's';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                confettiContainer.appendChild(piece);
+                
+                setTimeout(() => piece.remove(), 5000);
+            }
+        }
+
+        function showMotivationalMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'motivational-text show';
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => messageDiv.remove(), 3000);
+        }
+
+        function playMusic() {
+            // محاكاة تشغيل الموسيقى بتأثيرات بصرية
+            document.body.style.animation = 'gradientShift 2s ease infinite';
+            
+            // إضافة نوتات موسيقية طائرة
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const note = document.createElement('div');
+                    note.style.position = 'fixed';
+                    note.style.fontSize = '2rem';
+                    note.style.color = '#fff';
+                    note.style.left = Math.random() * 100 + '%';
+                    note.style.top = '100%';
+                    note.style.zIndex = '999';
+                    note.style.pointerEvents = 'none';
+                    note.textContent = ['🎵', '🎶', '🎼'][Math.floor(Math.random() * 3)];
+                    note.style.animation = 'musicFloat 4s ease-out forwards';
+                    
+                    document.body.appendChild(note);
+                    setTimeout(() => note.remove(), 4000);
+                }, i * 100);
+            }
+            
+            showMotivationalMessage("🎵 الحين الأجواء صارت أحلى! رقصي واستمتعي! 💃");
+        }
+
+        // تأثيرات تلقائية
+        setInterval(() => {
+            if (Math.random() < 0.3) {
+                const randomMessage = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
+                showMotivationalMessage(randomMessage);
+            }
+        }, 10000);
+
+        // ألعاب نارية تلقائية كل فترة
+        setInterval(() => {
+            if (!fireworksActive && Math.random() < 0.4) {
+                launchFireworks();
+            }
+        }, 15000);
+
+        // كونفيتي تلقائي
+        setInterval(() => {
+            if (Math.random() < 0.2) {
+                dropConfetti();
+            }
+        }, 12000);
+
+        // رسالة ترحيب
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showMotivationalMessage("أهلاً وسهلاً بك في حفلة روزا الخرافية! 🎊");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
